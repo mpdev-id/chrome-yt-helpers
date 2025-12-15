@@ -1,183 +1,258 @@
 document.addEventListener('DOMContentLoaded', async () => {
+    // Elements
     const apiInput = document.getElementById('gemini-api');
     const pasteApiBtn = document.getElementById('paste-api');
     const saveApiBtn = document.getElementById('save-api');
-    const languageStyle = document.getElementById('language-style');
-    const autoLoveToggle = document.getElementById('auto-love');
-    const spamDetectorToggle = document.getElementById('spam-detector');
-    const textarea = document.getElementById('suspiciousWords');
+    const statusSection = document.getElementById('status-section');
+
+    // Preferences elements
+    const defaultLanguage = document.getElementById('default-language');
+    const geminiModel = document.getElementById('gemini-model');
+    const contentStyle = document.getElementById('content-style');
+    const targetAudience = document.getElementById('target-audience');
+    const videoDuration = document.getElementById('video-duration');
+    const savePreferencesBtn = document.getElementById('save-preferences');
+
+    // Action buttons
+    const testFeaturesBtn = document.getElementById('test-features');
+    const viewDocsBtn = document.getElementById('view-docs');
+    const checkQuotaBtn = document.getElementById('check-quota');
+    const resetSettingsBtn = document.getElementById('reset-settings');
+
+    // Load API Key
     chrome.storage.sync.get(['geminiApiKey'], function (result) {
         if (result.geminiApiKey) {
             apiInput.value = result.geminiApiKey;
+            if (statusSection) {
+                statusSection.style.display = 'block';
+            }
         }
     });
-    chrome.storage.sync.get(['languageStyle'], function (result) {
-        if (result.languageStyle) {
-            languageStyle.value = result.languageStyle;
-        } else {
-            languageStyle.value = 'standar';
-            chrome.storage.sync.set({ languageStyle: 'standar' });
+
+    // Load Preferences
+    chrome.storage.sync.get([
+        'defaultLanguage',
+        'geminiModel',
+        'contentStyle',
+        'targetAudience',
+        'videoDuration'
+    ], (result) => {
+        if (defaultLanguage && result.defaultLanguage) {
+            defaultLanguage.value = result.defaultLanguage;
+        }
+        if (geminiModel && result.geminiModel) {
+            geminiModel.value = result.geminiModel;
+        }
+        if (contentStyle && result.contentStyle) {
+            contentStyle.value = result.contentStyle;
+        }
+        if (targetAudience && result.targetAudience) {
+            targetAudience.value = result.targetAudience;
+        }
+        if (videoDuration && result.videoDuration) {
+            videoDuration.value = result.videoDuration;
         }
     });
-    chrome.storage.sync.get(['autoLove'], function (result) {
-        autoLoveToggle.checked = result.autoLove || false;
-    });
-    try {
-        const result = await chrome.storage.sync.get('spamDetectorEnabled');
-        spamDetectorToggle.checked = result.spamDetectorEnabled ?? false;
-        if (!result.hasOwnProperty('spamDetectorEnabled')) {
-            await chrome.storage.sync.set({ spamDetectorEnabled: false });
-        }
-    } catch (error) {
-        console.error('Error loading spam detector setting:', error);
-        spamDetectorToggle.checked = false;
-    }
-    setTimeout(() => {
-        chrome.storage.local.get(['suspiciousWords'], (result) => {
-            if (result.suspiciousWords && result.suspiciousWords.length > 0) {
-                textarea.value = result.suspiciousWords.join(', ');
-            } else {
-                textarea.value = '';
+
+    // Paste API Key
+    if (pasteApiBtn) {
+        pasteApiBtn.addEventListener('click', async function () {
+            try {
+                const text = await navigator.clipboard.readText();
+                apiInput.value = text.trim();
+                showToast('API key pasted!', 'success');
+            } catch (err) {
+                showToast('Failed to paste. Please paste manually.', 'error');
             }
         });
-    }, 100);
-    saveApiBtn.addEventListener('click', async function () {
-        const apiKey = apiInput.value.trim();
-        if (!apiKey) {
-            showMessage('API Key tidak boleh kosong!', 'error');
-            return;
-        }
-        saveApiBtn.disabled = true;
-        const originalText = saveApiBtn.innerHTML;
-        saveApiBtn.innerHTML = '<i class="ti ti-loader ti-spin"></i><span>Checking</span>';
-        try {
-            const isValid = await testGeminiAPI(apiKey);
-            if (isValid) {
-                chrome.storage.sync.set({ geminiApiKey: apiKey }, function () {
-                    showMessage('API Key berhasil disimpan!', 'success');
-                    saveApiBtn.innerHTML = '<span>Tersimpan!</span>';
-                    setTimeout(() => {
-                        saveApiBtn.innerHTML = originalText;
-                        saveApiBtn.disabled = false;
-                    }, 2000);
-                });
-            } else {
-                throw new Error('Invalid API Key');
+    }
+
+    // Save API Key
+    if (saveApiBtn) {
+        saveApiBtn.addEventListener('click', async function () {
+            const apiKey = apiInput.value.trim();
+
+            if (!apiKey) {
+                showToast('API Key cannot be empty!', 'error');
+                return;
             }
-        } catch (error) {
-            showMessage('API Key tidak valid atau terjadi kesalahan!', 'error');
-            saveApiBtn.innerHTML = originalText;
-            saveApiBtn.disabled = false;
-        }
-    });
-    languageStyle.addEventListener('change', function () {
-        chrome.storage.sync.set({ languageStyle: this.value });
-    });
-    autoLoveToggle.addEventListener('change', function () {
-        chrome.storage.sync.set({ autoLove: this.checked });
-    });
-    spamDetectorToggle.addEventListener('change', async () => {
-        try {
-            await chrome.storage.sync.set({
-                spamDetectorEnabled: spamDetectorToggle.checked
+
+            saveApiBtn.disabled = true;
+            saveApiBtn.textContent = 'Saving...';
+
+            try {
+                await chrome.storage.sync.set({ geminiApiKey: apiKey });
+                showToast('API Key saved successfully!', 'success');
+
+                if (statusSection) {
+                    statusSection.style.display = 'block';
+                }
+            } catch (error) {
+                showToast('Failed to save API Key', 'error');
+                console.error('Save error:', error);
+            } finally {
+                saveApiBtn.disabled = false;
+                saveApiBtn.textContent = 'Save API Key';
+            }
+        });
+    }
+
+    // Save Preferences
+    if (savePreferencesBtn) {
+        savePreferencesBtn.addEventListener('click', async function () {
+            const preferences = {
+                defaultLanguage: defaultLanguage?.value || 'id',
+                geminiModel: geminiModel?.value || 'gemini-1.5-flash',
+                contentStyle: contentStyle?.value || 'professional',
+                targetAudience: targetAudience?.value || 'general',
+                videoDuration: videoDuration?.value || 'medium'
+            };
+
+            savePreferencesBtn.disabled = true;
+            savePreferencesBtn.textContent = 'Saving...';
+
+            try {
+                await chrome.storage.sync.set(preferences);
+                showToast('Preferences saved successfully!', 'success');
+            } catch (error) {
+                showToast('Failed to save preferences', 'error');
+                console.error('Save error:', error);
+            } finally {
+                savePreferencesBtn.disabled = false;
+                savePreferencesBtn.textContent = 'Save Preferences';
+            }
+        });
+    }
+
+    // Test Features
+    if (testFeaturesBtn) {
+        testFeaturesBtn.addEventListener('click', function () {
+            chrome.storage.sync.get(['geminiApiKey'], function (result) {
+                if (result.geminiApiKey) {
+                    showToast('✅ API Key configured! All features ready.', 'success');
+                } else {
+                    showToast('⚠️ Please set API Key first', 'error');
+                }
             });
-        } catch (error) {
-            console.error('Error saving spam detector setting:', error);
-        }
+        });
+    }
+
+    // View Documentation
+    if (viewDocsBtn) {
+        viewDocsBtn.addEventListener('click', function () {
+            const docsUrl = chrome.runtime.getURL('changes/NEW_FEATURES.md');
+            chrome.tabs.create({ url: 'https://github.com/mpdev-id/creatorai-studio' });
+        });
+    }
+
+    // Check Quota
+    if (checkQuotaBtn) {
+        checkQuotaBtn.addEventListener('click', function () {
+            chrome.tabs.create({ url: 'https://aistudio.google.com/app/apikey' });
+        });
+    }
+
+    // Reset Settings
+    if (resetSettingsBtn) {
+        resetSettingsBtn.addEventListener('click', async function () {
+            if (confirm('Are you sure you want to reset all settings?')) {
+                try {
+                    await chrome.storage.sync.clear();
+                    apiInput.value = '';
+                    if (defaultLanguage) defaultLanguage.value = 'id';
+                    if (contentStyle) contentStyle.value = 'professional';
+                    if (targetAudience) targetAudience.value = 'general';
+                    if (videoDuration) videoDuration.value = 'medium';
+                    if (statusSection) statusSection.style.display = 'none';
+                    showToast('Settings reset successfully!', 'success');
+                } catch (error) {
+                    showToast('Failed to reset settings', 'error');
+                    console.error('Reset error:', error);
+                }
+            }
+        });
+    }
+
+    // Tab Switching
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+            const tabName = this.dataset.tab;
+
+            // Update tabs
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            const targetContent = document.querySelector(`[data-content="${tabName}"]`);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+        });
     });
-    const clearBtn = document.getElementById('clearSuspiciousWords');
-    if (clearBtn) {
-        clearBtn.addEventListener('click', () => {
-            chrome.storage.local.set({ suspiciousWords: [] });
-            textarea.value = '';
-        });
-    }
-    async function testGeminiAPI(apiKey) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                contents: [{
-                    role: "user",
-                    parts: [{ text: "Hi" }]
-                }]
-            })
-        });
-        return response.ok;
-    }
-    function showMessage(message, type) {
-        const existingMsg = document.querySelector('.message');
-        if (existingMsg) {
-            existingMsg.remove();
+
+    // Toast Notification Function
+    function showToast(message, type = 'success') {
+        // Remove existing toast
+        const existingToast = document.querySelector('.toast-notification');
+        if (existingToast) {
+            existingToast.remove();
         }
-        const messageEl = document.createElement('div');
-        messageEl.className = `message ${type}`;
-        messageEl.innerHTML = `
-            <i class="ti ${type === 'success' ? 'ti-circle-check' : 'ti-alert-circle'}"></i>
-            <span>${message}</span>
+
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+
+        const bgColor = type === 'success'
+            ? 'linear-gradient(135deg, #48bb78 0%, #38a169 100%)'
+            : 'linear-gradient(135deg, #f56565 0%, #e53e3e 100%)';
+
+        toast.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: ${bgColor};
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
         `;
-        const card = document.querySelector('.api-key-section');
-        if (card) {
-            card.appendChild(messageEl);
-        }
+
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
         setTimeout(() => {
-            messageEl.remove();
+            toast.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => toast.remove(), 300);
         }, 3000);
     }
-    const checkbox = document.getElementById('spam-detector');
-    const copyButton = document.getElementById('copyButton');
-    textarea.style.display = checkbox.checked ? 'block' : 'none';
-    copyButton.style.display = checkbox.checked ? 'block' : 'none';
-    // Update checker disabled for now - will implement in future version
-    const updateContainer = document.getElementById('updateContainer');
-    if (updateContainer) {
-        updateContainer.style.display = 'none';
-    }
-    apiInput.addEventListener('focus', () => {
-        apiInput.type = 'text';
-    });
-    apiInput.addEventListener('blur', () => {
-        apiInput.type = 'password';
-    });
-    pasteApiBtn.addEventListener('click', async () => {
-        try {
-            const clipboardText = await navigator.clipboard.readText();
-            apiInput.value = clipboardText.trim();
-            apiInput.type = 'text';
-            pasteApiBtn.innerHTML = '<i class="ti ti-check"></i>';
-            setTimeout(() => {
-                pasteApiBtn.innerHTML = '<i class="ti ti-clipboard"></i>';
-            }, 1000);
-        } catch (err) {
-            console.error('Failed to read clipboard: ', err);
-            pasteApiBtn.innerHTML = '<i class="ti ti-x"></i>';
-            setTimeout(() => {
-                pasteApiBtn.innerHTML = '<i class="ti ti-clipboard"></i>';
-            }, 1000);
-            alert('Cannot access clipboard. Please grant clipboard permission to this extension.');
+
+    // Add animation styles
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
         }
-    });
+        @keyframes slideOut {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(style);
 });
-document.getElementById('spam-detector').addEventListener('change', function () {
-    const textarea = document.getElementById('suspiciousWords');
-    const copyButton = document.getElementById('copyButton');
-    textarea.style.display = this.checked ? 'block' : 'none';
-    copyButton.style.display = this.checked ? 'block' : 'none';
-});
-document.getElementById('copyButton').addEventListener('click', async function () {
-    const textarea = document.getElementById('suspiciousWords');
-    const tooltip = this.querySelector('.copy-tooltip');
-    try {
-        await navigator.clipboard.writeText(textarea.value);
-        tooltip.textContent = 'Copied!';
-        setTimeout(() => {
-            tooltip.textContent = 'Copy Words';
-        }, 2000);
-    } catch (err) {
-        console.error('Failed to copy text: ', err);
-    }
-});
-document.addEventListener('contextmenu', event => event.preventDefault());

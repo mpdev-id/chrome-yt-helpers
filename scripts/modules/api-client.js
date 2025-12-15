@@ -4,9 +4,18 @@
 class GeminiAPIClient {
     constructor() {
         this.baseURL = 'https://generativelanguage.googleapis.com/v1beta/models';
-        // Use gemini-1.5-flash instead - has better quota limits
-        this.model = 'gemini-1.5-flash';
+        this.defaultModel = 'gemini-1.5-flash'; // Fallback model
         this.maxRetries = 2;
+    }
+
+    async getSelectedModel() {
+        try {
+            const result = await chrome.storage.sync.get('geminiModel');
+            return result.geminiModel || this.defaultModel;
+        } catch (error) {
+            console.error('Error getting model preference:', error);
+            return this.defaultModel;
+        }
     }
 
     async generateContent(prompt, apiKey, options = {}) {
@@ -17,7 +26,9 @@ class GeminiAPIClient {
             topK = 40
         } = options;
 
-        const url = `${this.baseURL}/${this.model}:generateContent?key=${apiKey}`;
+        // Get selected model from preferences
+        const model = await this.getSelectedModel();
+        const url = `${this.baseURL}/${model}:generateContent?key=${apiKey}`;
 
         const requestBody = {
             contents: [{
