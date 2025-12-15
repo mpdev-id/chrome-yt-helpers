@@ -4000,39 +4000,42 @@ if (window.location.hostname === 'studio.youtube.com') {
   }, 2000);
 }
 
-// Initialize public YouTube modules
+// Initialize public YouTube modules with unified panel
 if (window.location.hostname.includes('youtube.com') && !window.location.hostname.includes('studio')) {
   setTimeout(() => {
     try {
-      console.log('🚀 [CreatorAI] Initializing public YouTube modules...');
+      console.log('🚀 [CreatorAI] Initializing public YouTube panel...');
 
-      if (typeof window.VideoStatsOverlay !== 'undefined') {
-        const statsOverlay = new window.VideoStatsOverlay();
-        statsOverlay.init();
-        console.log('📈 [CreatorAI] Video Stats Overlay initialized');
+      // Create unified panel
+      if (typeof window.PublicYouTubePanel !== 'undefined') {
+        const panel = new window.PublicYouTubePanel();
+        panel.init();
+
+        // Store panel globally for modules to access
+        window.creatorAIPanel = panel;
+
+        // Add sections with placeholder content
+        panel.addSection('stats', 'Video Statistics', '📊',
+          '<div class="cai-empty-state"><p>Loading statistics...</p></div>',
+          { collapsed: false });
+
+        panel.addSection('score', 'Quality Score', '🏆',
+          '<div class="cai-empty-state"><p>Analyzing quality...</p></div>',
+          { collapsed: true });
+
+        panel.addSection('shorts', 'Shorts Optimizer', '🎬',
+          '<button class="cai-btn-primary">Analyze for Shorts</button>',
+          { collapsed: true });
+
+        panel.addSection('clips', 'Smart Clips', '✂️',
+          '<button class="cai-btn-primary">Find Best Clips</button>',
+          { collapsed: true });
+
+        console.log('🎉 [CreatorAI] Public YouTube panel ready with', panel.sections.size, 'sections!');
       }
 
-      if (typeof window.VideoScoreCards !== 'undefined') {
-        const scoreCards = new window.VideoScoreCards();
-        scoreCards.init();
-        console.log('🏆 [CreatorAI] Video Score Cards initialized');
-      }
-
-      if (typeof window.ShortsOptimizer !== 'undefined' && window.GeminiAPIClient) {
-        const shortsOptimizer = new window.ShortsOptimizer(new window.GeminiAPIClient());
-        shortsOptimizer.init();
-        console.log('🎬 [CreatorAI] Shorts Optimizer initialized');
-      }
-
-      if (typeof window.SmartClipStudio !== 'undefined' && window.GeminiAPIClient) {
-        const clipStudio = new window.SmartClipStudio(new window.GeminiAPIClient());
-        clipStudio.init();
-        console.log('✂️ [CreatorAI] Smart Clip Studio initialized');
-      }
-
-      console.log('🎉 [CreatorAI] All public YouTube modules initialized!');
     } catch (error) {
-      console.error('❌ [CreatorAI] Public module initialization error:', error);
+      console.error('❌ [CreatorAI] Panel error:', error);
     }
   }, 2000);
 }

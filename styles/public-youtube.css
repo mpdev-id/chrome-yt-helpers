@@ -470,3 +470,20 @@
         opacity: 1;
     }
 }
+
+/* ===== Hide Old Module Injections ===== */
+/* Only show new unified panel, hide old sidebar injections */
+.cai-video-stats,
+.cai-score-card,
+ytd-watch-flexy #secondary .cai-clip-finder,
+ytd-watch-flexy #secondary .cai-shorts-panel,
+ytd-watch-flexy #secondary > .cai-stats-panel,
+ytd-watch-flexy #secondary > [class*="cai-"] {
+    display: none !important;
+}
+
+/* Ensure panel and trigger are always visible */
+.cai-youtube-trigger,
+.cai-youtube-panel {
+    display: flex !important;
+}
