@@ -44,7 +44,7 @@ c:\laragon\www\BASE AI\extension-youtube\1.0\
 - **v2.5.0** - Performance Dashboard + Shorts Optimizer
 - **v2.1.0** - Script Generator + SEO Analyzer
 - **v2.0.0** - Rebranding to CreatorAI Studio
-- **v1.0.0** - Initial release (YouTube101)
+- **v1.0.0** - Initial release (Legacy codebase)
 
 ---
 

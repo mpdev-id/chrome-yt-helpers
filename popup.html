@@ -177,6 +177,16 @@
             box-shadow: 0 2px 8px rgba(102, 126, 234, 0.08);
         }
 
+        .feature-item {
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.15);
+        }
+
         .card-header {
             margin-bottom: 16px;
         }
@@ -431,6 +441,9 @@
             <button class="tab active" data-tab="settings">
                 <i class="ti ti-settings"></i> Settings
             </button>
+            <button class="tab" data-tab="features">
+                <i class="ti ti-apps"></i> Features
+            </button>
             <button class="tab" data-tab="preferences">
                 <i class="ti ti-adjustments"></i> Preferences
             </button>
@@ -476,6 +489,181 @@
                     </span>
                     <span class="status-value">10 Modules</span>
                 </div>
+            </div>
+        </div>
+
+        <!-- Features Tab -->
+        <div class="tab-content" data-content="features">
+            <div class="info-box" style="margin-bottom: 16px;">
+                <i class="ti ti-info-circle"></i>
+                <span><strong>10 AI-Powered Modules</strong> to supercharge your YouTube workflow. Click any feature to
+                    learn more!</span>
+            </div>
+
+            <!-- Studio Features -->
+            <h3 style="font-size: 14px; font-weight: 700; color: #2d3748; margin-bottom: 12px; padding-left: 4px;">
+                📺 YouTube Studio Features (7)
+            </h3>
+
+            <div class="card feature-item" style="margin-bottom: 12px; cursor: pointer;"
+                onclick="window.open('https://studio.youtube.com', '_blank')">
+                <div style="display: flex; align-items: start; gap: 12px;">
+                    <div style="font-size: 24px;">📝</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">1. Script Generator</div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 6px;">Generate professional video
+                            scripts with AI</div>
+                        <div style="font-size: 11px; color: #667eea; font-weight: 600;">
+                            📍 Studio → Video Edit/Upload
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card feature-item" style="margin-bottom: 12px; cursor: pointer;"
+                onclick="window.open('https://studio.youtube.com', '_blank')">
+                <div style="display: flex; align-items: start; gap: 12px;">
+                    <div style="font-size: 24px;">🎯</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">2. SEO Analyzer</div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 6px;">Real-time SEO scoring with
+                            actionable suggestions</div>
+                        <div style="font-size: 11px; color: #667eea; font-weight: 600;">
+                            📍 Studio → Video Edit (Top of page)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card feature-item" style="margin-bottom: 12px; cursor: pointer;"
+                onclick="window.open('https://studio.youtube.com/channel/', '_blank')">
+                <div style="display: flex; align-items: start; gap: 12px;">
+                    <div style="font-size: 24px;">📊</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">3. Performance Dashboard
+                        </div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 6px;">Analytics overview with
+                            AI-powered insights</div>
+                        <div style="font-size: 11px; color: #667eea; font-weight: 600;">
+                            📍 Studio → Dashboard (Top of page)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card feature-item" style="margin-bottom: 12px; cursor: pointer;"
+                onclick="window.open('https://studio.youtube.com', '_blank')">
+                <div style="display: flex; align-items: start; gap: 12px;">
+                    <div style="font-size: 24px;">🎬</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">4. Shorts Optimizer</div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 6px;">Extract viral clips and
+                            optimize for Shorts</div>
+                        <div style="font-size: 11px; color: #667eea; font-weight: 600;">
+                            📍 Studio → Video Edit
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card feature-item" style="margin-bottom: 12px; cursor: pointer;"
+                onclick="window.open('https://studio.youtube.com', '_blank')">
+                <div style="display: flex; align-items: start; gap: 12px;">
+                    <div style="font-size: 24px;">🎨</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">5. Thumbnail Analyzer</div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 6px;">AI vision analysis with CTR
+                            prediction</div>
+                        <div style="font-size: 11px; color: #667eea; font-weight: 600;">
+                            📍 Studio → Video Edit (Thumbnail section)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card feature-item" style="margin-bottom: 12px; cursor: pointer;"
+                onclick="window.open('https://studio.youtube.com', '_blank')">
+                <div style="display: flex; align-items: start; gap: 12px;">
+                    <div style="font-size: 24px;">🖼️</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">6. Thumbnail Generator</div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 6px;">Create and preview
+                            AI-generated thumbnails</div>
+                        <div style="font-size: 11px; color: #667eea; font-weight: 600;">
+                            📍 Studio → Video Edit (Thumbnail section)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card feature-item" style="margin-bottom: 16px; cursor: pointer;"
+                onclick="window.open('https://studio.youtube.com', '_blank')">
+                <div style="display: flex; align-items: start; gap: 12px;">
+                    <div style="font-size: 24px;">📱</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">7. Content Repurposing</div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 6px;">Multi-platform content in 8
+                            languages</div>
+                        <div style="font-size: 11px; color: #667eea; font-weight: 600;">
+                            📍 Studio → Video Edit (Bottom)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Public YouTube Features -->
+            <h3 style="font-size: 14px; font-weight: 700; color: #2d3748; margin-bottom: 12px; padding-left: 4px;">
+                🌐 Public YouTube Features (3)
+            </h3>
+
+            <div class="card feature-item" style="margin-bottom: 12px; cursor: pointer;"
+                onclick="window.open('https://youtube.com/watch', '_blank')">
+                <div style="display: flex; align-items: start; gap: 12px;">
+                    <div style="font-size: 24px;">📈</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">8. Video Stats Overlay</div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 6px;">Full stats when watching
+                            videos (like vidIQ)</div>
+                        <div style="font-size: 11px; color: #667eea; font-weight: 600;">
+                            📍 YouTube → Watch any video (Sidebar)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card feature-item" style="margin-bottom: 12px; cursor: pointer;"
+                onclick="window.open('https://youtube.com', '_blank')">
+                <div style="display: flex; align-items: start; gap: 12px;">
+                    <div style="font-size: 24px;">🏆</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">9. Video Score Cards</div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 6px;">Score badges on all video
+                            thumbnails</div>
+                        <div style="font-size: 11px; color: #667eea; font-weight: 600;">
+                            📍 YouTube → Homepage, Search, Channels
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card feature-item" style="margin-bottom: 12px; cursor: pointer;"
+                onclick="window.open('https://youtube.com/watch', '_blank')">
+                <div style="display: flex; align-items: start; gap: 12px;">
+                    <div style="font-size: 24px;">✂️</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #2d3748; margin-bottom: 4px;">10. Smart Clip Studio</div>
+                        <div style="font-size: 12px; color: #718096; margin-bottom: 6px;">AI clip extraction with
+                            multi-language captions</div>
+                        <div style="font-size: 11px; color: #667eea; font-weight: 600;">
+                            📍 YouTube → Watch long videos (Sidebar)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <i class="ti ti-bulb"></i>
+                <span><strong>Pro Tip:</strong> Click any feature card above to open the relevant YouTube page!</span>
             </div>
         </div>
 
@@ -622,55 +810,7 @@
     </div>
 
     <script src="scripts/popup.js"></script>
-    <script>
-        // Tab switching
-        document.querySelectorAll('.tab').forEach(tab => {
-            tab.addEventListener('click', () => {
-                const tabName = tab.dataset.tab;
-
-                // Update tabs
-                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
-
-                // Update content
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                document.querySelector(`[data-content="${tabName}"]`).classList.add('active');
-            });
-        });
-
-        // Load preferences
-        chrome.storage.sync.get([
-            'defaultLanguage',
-            'contentStyle',
-            'targetAudience',
-            'videoDuration'
-        ], (result) => {
-            if (result.defaultLanguage) document.getElementById('default-language').value = result.defaultLanguage;
-            if (result.contentStyle) document.getElementById('content-style').value = result.contentStyle;
-            if (result.targetAudience) document.getElementById('target-audience').value = result.targetAudience;
-            if (result.videoDuration) document.getElementById('video-duration').value = result.videoDuration;
-        });
-
-        // Save preferences
-        document.getElementById('save-preferences')?.addEventListener('click', () => {
-            const preferences = {
-                defaultLanguage: document.getElementById('default-language').value,
-                contentStyle: document.getElementById('content-style').value,
-                targetAudience: document.getElementById('target-audience').value,
-                videoDuration: document.getElementById('video-duration').value
-            };
-
-            chrome.storage.sync.set(preferences, () => {
-                // Show success toast
-                const toast = document.createElement('div');
-                toast.className = 'toast show';
-                toast.textContent = 'Preferences saved!';
-                toast.style.cssText = 'position:fixed;bottom:20px;right:20px;background:linear-gradient(135deg,#48bb78,#38a169);color:white;padding:12px 20px;border-radius:12px;box-shadow:0 4px 12px rgba(72,187,120,0.3);font-size:13px;font-weight:600;z-index:1000;';
-                document.body.appendChild(toast);
-                setTimeout(() => toast.remove(), 3000);
-            });
-        });
-    </script>
+    <script src="scripts/popup-handlers.js"></script>
 </body>
 
 </html>

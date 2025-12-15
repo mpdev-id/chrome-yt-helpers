@@ -158,7 +158,10 @@ class GeminiAPIClient {
     }
 }
 
-// Export
+// Make sure class is available globally in browser
+window.GeminiAPIClient = GeminiAPIClient;
+
+// Also support CommonJS if needed
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = GeminiAPIClient;
 }

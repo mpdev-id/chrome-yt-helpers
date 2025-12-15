@@ -35,12 +35,12 @@ async function checkSpamDetectorStatus() {
     window.spamDetectorEnabled = false;
   }
 }
-(function() {
+(function () {
   if (!window.btTranscriptStyleHelpersInitialized) {
     window.btTranscriptStyleHelpersInitialized = true;
     window.btTranscriptHideStyleEl = null;
 
-    window.applyTranscriptHideStyle = function() {
+    window.applyTranscriptHideStyle = function () {
       try {
         if (!window.btTranscriptHideStyleEl || !document.head.contains(window.btTranscriptHideStyleEl)) {
           const style = document.createElement('style');
@@ -53,7 +53,7 @@ async function checkSpamDetectorStatus() {
       }
     };
 
-    window.removeTranscriptHideStyle = function() {
+    window.removeTranscriptHideStyle = function () {
       try {
         const style = document.querySelector('style.bt-transcript-hide-style');
         if (style) style.remove();
@@ -80,7 +80,7 @@ function addAIReplyButton(replyButton) {
   aiReplyIcon.height = 16;
   aiReplyIcon.alt = 'icon';
   aiReplyIcon.className = 'ai-reply-icon';
-  aiReplyIcon.style.marginRight = '4px'; 
+  aiReplyIcon.style.marginRight = '4px';
   aiReplyButton.insertBefore(aiReplyIcon, aiReplyButton.firstChild);
   aiReplyButton.addEventListener('click', async () => {
     try {
@@ -288,7 +288,7 @@ async function handleAIReplyPublic(aiReplyPublicButton) {
           topP: 0.95,
           maxOutputTokens: 1024,
           "thinkingConfig": {
-              "thinkingBudget": 0,
+            "thinkingBudget": 0,
           },
         }
       })
@@ -1591,7 +1591,7 @@ var publishButtonObserver = new MutationObserver((mutations) => {
 });
 async function fetchTrainingData() {
   try {
-    const response = await fetch('https://youtube101.id/v1/api/extension/youtube101/data', {
+    const response = await fetch('https://api.creatorai.studio/v1/extension/data', {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
@@ -1753,9 +1753,9 @@ function addDashboardTrainingContainer() {
     const currentSearch = window.location.search;
 
     const isMainDashboard = currentPath.includes('/channel/') &&
-                           (currentPath.endsWith('/') ||
-                            (currentPath.match(/\/channel\/[^\/]+$/) &&
-                             (currentSearch === '' || currentSearch.includes('view=analytics'))));
+      (currentPath.endsWith('/') ||
+        (currentPath.match(/\/channel\/[^\/]+$/) &&
+          (currentSearch === '' || currentSearch.includes('view=analytics'))));
 
     if (!isMainDashboard) {
       return;
@@ -1855,8 +1855,8 @@ function addDashboardTrainingContainer() {
   setTimeout(checkAndInject, 5000);
 
   const isCrossDomainNavigation = document.referrer &&
-                                 document.referrer.includes('youtube.com') &&
-                                 !document.referrer.includes('studio.youtube.com');
+    document.referrer.includes('youtube.com') &&
+    !document.referrer.includes('studio.youtube.com');
 
   if (isCrossDomainNavigation) {
     setTimeout(checkAndInject, 7000);
@@ -1880,16 +1880,16 @@ function addDashboardTrainingContainer() {
     const currentSearch = window.location.search;
 
     const isMainDashboard = currentPath.includes('/channel/') &&
-                           (currentPath.endsWith('/') ||
-                            (currentPath.match(/\/channel\/[^\/]+$/) && 
-                             (currentSearch === '' || currentSearch.includes('view=analytics'))));
+      (currentPath.endsWith('/') ||
+        (currentPath.match(/\/channel\/[^\/]+$/) &&
+          (currentSearch === '' || currentSearch.includes('view=analytics'))));
 
     if (isMainDashboard) {
       const elementExists = document.querySelector('.bt-dashboard-training-container');
       if (!elementExists && !window.dashboardAddProgress) {
-        setTimeout(() => checkAndInject(), 500); 
+        setTimeout(() => checkAndInject(), 500);
       } else if (elementExists) {
-        if (periodicCheckCount >= 3) { 
+        if (periodicCheckCount >= 3) {
           isInitialLoad = false;
           return;
         }
@@ -1897,7 +1897,7 @@ function addDashboardTrainingContainer() {
     }
 
     if (periodicCheckCount <= maxPeriodicChecks) {
-      const nextInterval = isInitialLoad ? 3000 : 5000; 
+      const nextInterval = isInitialLoad ? 3000 : 5000;
       setTimeout(periodicCheck, nextInterval);
     }
   };
@@ -1940,9 +1940,9 @@ function addDashboardTrainingContainer() {
     const currentSearch = window.location.search;
 
     const isMainDashboard = currentPath.includes('/channel/') &&
-                           (currentPath.endsWith('/') || 
-                            (currentPath.match(/\/channel\/[^\/]+$/) && 
-                             (currentSearch === '' || currentSearch.includes('view=analytics'))));
+      (currentPath.endsWith('/') ||
+        (currentPath.match(/\/channel\/[^\/]+$/) &&
+          (currentSearch === '' || currentSearch.includes('view=analytics'))));
 
     if (!isMainDashboard) {
       return;
@@ -1958,11 +1958,11 @@ function addDashboardTrainingContainer() {
         mutation.addedNodes.forEach(node => {
           if (node.nodeType === 1) {
             if (node.matches?.('ytcd-card:not(.bt-dashboard-training-container)') ||
-                node.querySelector?.('ytcd-card:not(.bt-dashboard-training-container)')) {
+              node.querySelector?.('ytcd-card:not(.bt-dashboard-training-container)')) {
               cardsAdded = true;
             }
             if (node.matches?.('ytcd-card-column') ||
-                node.querySelector?.('ytcd-card-column')) {
+              node.querySelector?.('ytcd-card-column')) {
               columnReloaded = true;
             }
           }
@@ -1973,12 +1973,12 @@ function addDashboardTrainingContainer() {
         mutation.removedNodes.forEach(node => {
           if (node.nodeType === 1) {
             if (node.matches?.('.bt-dashboard-training-container') ||
-                node.querySelector?.('.bt-dashboard-training-container')) {
+              node.querySelector?.('.bt-dashboard-training-container')) {
               needsReinjection = true;
             }
-            
+
             if (node.matches?.('ytcd-card-column') ||
-                node.querySelector?.('ytcd-card-column')) {
+              node.querySelector?.('ytcd-card-column')) {
               columnReloaded = true;
             }
           }
@@ -1988,14 +1988,14 @@ function addDashboardTrainingContainer() {
 
     if (needsReinjection || (cardsAdded && !elementExists) || (columnReloaded && !elementExists)) {
       const delay = isCrossDomainNavigation ?
-                   (columnReloaded ? 3000 : 1500) :
-                   (columnReloaded ? 2000 : 1000);
+        (columnReloaded ? 3000 : 1500) :
+        (columnReloaded ? 2000 : 1000);
 
       setTimeout(checkAndInject, delay);
     }
 
     if (!elementExists && !window.dashboardAddProgress && isInitialLoad) {
-      const delay = isCrossDomainNavigation ? 2000 : 1500; 
+      const delay = isCrossDomainNavigation ? 2000 : 1500;
       setTimeout(checkAndInject, delay);
     }
   });
@@ -2065,9 +2065,9 @@ function addDashboardTrainingContainer() {
       const currentSearch = new URL(url).search;
 
       const isMainDashboardNav = currentPath.includes('/channel/') &&
-                                (currentPath.endsWith('/') || 
-                                 (currentPath.match(/\/channel\/[^\/]+$/) && 
-                                  (currentSearch === '' || currentSearch.includes('view=analytics'))));
+        (currentPath.endsWith('/') ||
+          (currentPath.match(/\/channel\/[^\/]+$/) &&
+            (currentSearch === '' || currentSearch.includes('view=analytics'))));
 
       if (!isMainDashboardNav) {
         const existingElement = document.querySelector('.bt-dashboard-training-container');
@@ -2131,7 +2131,7 @@ function addCombinedTabContainer() {
                 <img src="${getExtensionURL('assets/ai_avatar.png')}" alt="AI Assistant" class="bt-ai-avatar">
               </div>
               <div class="bt-message-content">
-                <div class="bt-message-text">Hi! saya YouTube101 Assistant. Apakah ada yang mau kamu tanyakan seputar video ini?</div>
+                <div class="bt-message-text">Hi! saya CreatorAI Assistant. Apakah ada yang mau kamu tanyakan seputar video ini?</div>
               </div>
             </div>
           </div>
@@ -2224,17 +2224,17 @@ function initCombinedTabs(tabContainer) {
           const currentVideoId = getCurrentVideoId();
           const isNewVideo = currentVideoId !== cachedTranscript.videoId;
           const inputField = tabContainer.querySelector('.bt-discussion-input');
-          
+
           inputField.disabled = true;
           const originalPlaceholder = inputField.placeholder;
           inputField.placeholder = 'Tunggu sebentar...';
           inputField.style.opacity = '0.6';
-          
+
           if (isNewVideo || !tabContainer._hasClickedTranscriptButton) {
             clickTranscriptButton();
             tabContainer._hasClickedTranscriptButton = true;
           }
-          
+
           setTimeout(() => {
             inputField.disabled = false;
             inputField.placeholder = originalPlaceholder;
@@ -2272,12 +2272,12 @@ function initCombinedTabs(tabContainer) {
         if (!transcriptButton) {
           transcriptButton =
             document.querySelector('ytd-video-description-transcript-section-renderer #primary-button ytd-button-renderer button[aria-label*="transcript" i], ytd-video-description-transcript-section-renderer #primary-button ytd-button-renderer button[aria-label*="transkrip" i]') ||
-            Array.from(document.querySelectorAll('ytd-video-description-transcript-section-renderer button')).find(function(btn) {
+            Array.from(document.querySelectorAll('ytd-video-description-transcript-section-renderer button')).find(function (btn) {
               const label = (btn.getAttribute('aria-label') || '').toLowerCase();
               const text = (btn.textContent || '').trim().toLowerCase();
               return label.includes('transcript') || label.includes('transkrip') || text.includes('show transcript') || text.includes('tampilkan transkrip');
             }) ||
-            Array.from(document.querySelectorAll('button')).find(function(btn) {
+            Array.from(document.querySelectorAll('button')).find(function (btn) {
               const label = (btn.getAttribute('aria-label') || '').toLowerCase();
               const text = (btn.textContent || '').trim().toLowerCase();
               return label.includes('transcript') || label.includes('transkrip') || text.includes('show transcript') || text.includes('tampilkan transkrip');
@@ -2287,15 +2287,15 @@ function initCombinedTabs(tabContainer) {
           transcriptButton.click();
           await new Promise(resolve => setTimeout(resolve, 1500));
           const transcriptText = await extractTranscriptDirectly();
-const videoId = getCurrentVideoId();
-if (transcriptText && transcriptText.length > 0) {
-  cachedTranscript = {
-    videoId: videoId,
-    text: transcriptText
-  };
-} else {
-  console.log('Failed to extract transcript');
-}
+          const videoId = getCurrentVideoId();
+          if (transcriptText && transcriptText.length > 0) {
+            cachedTranscript = {
+              videoId: videoId,
+              text: transcriptText
+            };
+          } else {
+            console.log('Failed to extract transcript');
+          }
           const transcriptPanel = document.querySelector('ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-searchable-transcript"]');
           if (transcriptPanel) {
             const closeButton = Array.from(transcriptPanel.querySelectorAll('button'))
@@ -2304,11 +2304,12 @@ if (transcriptText && transcriptText.length > 0) {
             if (closeButton) closeButton.click();
           }
           setTimeout(() => {
-  hideStyle.remove();
-  if (typeof window.applyTranscriptHideStyle === 'function') {
-    window.applyTranscriptHideStyle();
-  }
-}, 500);}
+            hideStyle.remove();
+            if (typeof window.applyTranscriptHideStyle === 'function') {
+              window.applyTranscriptHideStyle();
+            }
+          }, 500);
+        }
       } catch (error) {
         console.error("Error handling transcript:", error);
       }
@@ -2676,7 +2677,7 @@ if (!window.observersInitialized) {
                 <img src="${getExtensionURL('assets/ai_avatar.png')}" alt="AI Assistant" class="bt-ai-avatar">
               </div>
               <div class="bt-message-content">
-                <div class="bt-message-text">Hi! saya YouTube101 Assistant. Apakah ada yang mau kamu tanyakan seputar video ini?</div>
+                <div class="bt-message-text">Hi! saya CreatorAI Assistant. Apakah ada yang mau kamu tanyakan seputar video ini?</div>
               </div>
             </div>
           `;
@@ -2734,9 +2735,9 @@ if (!window.observersInitialized) {
         const currentSearch = urlObj.search;
 
         const isMainDashboard = currentPath.includes('/channel/') &&
-                               (currentPath.endsWith('/') || 
-                                (currentPath.match(/\/channel\/[^\/]+$/) && 
-                                 (currentSearch === '' || currentSearch.includes('view=analytics'))));
+          (currentPath.endsWith('/') ||
+            (currentPath.match(/\/channel\/[^\/]+$/) &&
+              (currentSearch === '' || currentSearch.includes('view=analytics'))));
 
         if (isMainDashboard) {
           setTimeout(() => {
@@ -2771,9 +2772,9 @@ setTimeout(() => {
   const currentSearch = window.location.search;
 
   const isInitialMainDashboard = currentPath.includes('/channel/') &&
-                                (currentPath.endsWith('/') || 
-                                 (currentPath.match(/\/channel\/[^\/]+$/) && 
-                                  (currentSearch === '' || currentSearch.includes('view=analytics'))));
+    (currentPath.endsWith('/') ||
+      (currentPath.match(/\/channel\/[^\/]+$/) &&
+        (currentSearch === '' || currentSearch.includes('view=analytics'))));
 
   if (isInitialMainDashboard) {
     setTimeout(() => {
@@ -2864,7 +2865,7 @@ function initAIDiscussion(discussionContainer) {
               videoId: videoId,
               text: transcriptText
             };
-            console.log('[YouTube101] Transcript cached', { videoId, length: transcriptText.length });
+            console.log('[CreatorAI] Transcript cached', { videoId, length: transcriptText.length });
           } else {
             console.log("Failed to extract transcript");
           }
@@ -2876,11 +2877,12 @@ function initAIDiscussion(discussionContainer) {
             if (closeButton) closeButton.click();
           }
           setTimeout(() => {
-  hideStyle.remove();
-  if (typeof window.applyTranscriptHideStyle === 'function') {
-    window.applyTranscriptHideStyle();
-  }
-}, 500);}
+            hideStyle.remove();
+            if (typeof window.applyTranscriptHideStyle === 'function') {
+              window.applyTranscriptHideStyle();
+            }
+          }, 500);
+        }
       } catch (error) {
         console.error("Error handling transcript:", error);
       }
@@ -3342,21 +3344,21 @@ function populateVideoInfo(overlay) {
     const channelElement = document.querySelector('#owner #channel-name a');
     const dateElement = document.querySelector('#info-strings yt-formatted-string');
     const thumbnailElement = document.querySelector('video');
-    
+
     const videoTitle = overlay.querySelector('.bt-video-title');
     const videoChannel = overlay.querySelector('.bt-video-channel');
     const videoDate = overlay.querySelector('.bt-video-date');
     const videoThumb = overlay.querySelector('.bt-video-thumb-img');
     const videoDuration = overlay.querySelector('.bt-video-duration');
-    
+
     if (titleElement && videoTitle) {
       videoTitle.textContent = titleElement.textContent.trim();
     }
-    
+
     if (channelElement && videoChannel) {
       videoChannel.textContent = channelElement.textContent.trim();
     }
-    
+
     if (dateElement && videoDate) {
       const dateText = dateElement.textContent.trim();
       const svgIcon = videoDate.querySelector('svg');
@@ -3368,12 +3370,12 @@ function populateVideoInfo(overlay) {
       textSpan.textContent = dateText;
       videoDate.appendChild(textSpan);
     }
-    
+
     const videoId = getCurrentVideoId();
     if (videoId && videoThumb) {
       videoThumb.src = `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
     }
-    
+
     if (thumbnailElement && videoDuration) {
       const duration = thumbnailElement.duration;
       if (duration && !isNaN(duration)) {
@@ -3388,7 +3390,7 @@ function populateVideoInfo(overlay) {
       }
     }
   } catch (error) {
-    console.error('[YouTube101] Error populating video info:', error);
+    console.error('[CreatorAI] Error populating video info:', error);
   }
 }
 
@@ -3418,21 +3420,21 @@ function addSummarizeButton() {
 
     btn.addEventListener('click', openSummaryModal);
   } catch (e) {
-    console.error('[YouTube101] Failed to inject Ringkas Video button:', e);
+    console.error('[CreatorAI] Failed to inject Ringkas Video button:', e);
   }
 }
 
 function formatSummaryResponse(text) {
   if (!text) return '';
-  
+
   const lines = text.split('\n');
   let html = '';
   let inOrderedList = false;
   let inUnorderedList = false;
-  
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].trim();
-    
+
     if (line.length === 0) {
       if (inOrderedList) {
         html += '</ol>';
@@ -3444,7 +3446,7 @@ function formatSummaryResponse(text) {
       }
       continue;
     }
-    
+
     const headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
     if (headingMatch) {
       if (inOrderedList) {
@@ -3455,7 +3457,7 @@ function formatSummaryResponse(text) {
         html += '</ul>';
         inUnorderedList = false;
       }
-      
+
       const level = headingMatch[1].length;
       const headingText = headingMatch[2]
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
@@ -3463,7 +3465,7 @@ function formatSummaryResponse(text) {
       html += `<h${level} class="bt-summary-heading">${headingText}</h${level}>`;
       continue;
     }
-    
+
     const numberedMatch = line.match(/^(\d+)\.\s+(.+)$/);
     if (numberedMatch) {
       if (inUnorderedList) {
@@ -3480,7 +3482,7 @@ function formatSummaryResponse(text) {
       html += `<li>${content}</li>`;
       continue;
     }
-    
+
     const bulletMatch = line.match(/^[*\-•]\s+(.+)$/);
     if (bulletMatch) {
       if (inOrderedList) {
@@ -3497,7 +3499,7 @@ function formatSummaryResponse(text) {
       html += `<li>${content}</li>`;
       continue;
     }
-    
+
     if (inOrderedList) {
       html += '</ol>';
       inOrderedList = false;
@@ -3506,16 +3508,16 @@ function formatSummaryResponse(text) {
       html += '</ul>';
       inUnorderedList = false;
     }
-    
+
     const content = line
       .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.*?)\*/g, '<em>$1</em>');
     html += `<p>${content}</p>`;
   }
-  
+
   if (inOrderedList) html += '</ol>';
   if (inUnorderedList) html += '</ul>';
-  
+
   return html;
 }
 
@@ -3579,23 +3581,23 @@ async function fetchTranscriptWithAutoClick() {
       const label = (btn.getAttribute('aria-label') || '').toLowerCase();
       const text = (btn.textContent || '').trim().toLowerCase();
       return label.includes('transcript') || label.includes('transkrip') ||
-             text.includes('show transcript') || text.includes('tampilkan transkrip');
+        text.includes('show transcript') || text.includes('tampilkan transkrip');
     });
 
     if (!transcriptButton) {
       transcriptButton =
         document.querySelector('ytd-video-description-transcript-section-renderer #primary-button ytd-button-renderer button[aria-label*="transcript" i], ytd-video-description-transcript-section-renderer #primary-button ytd-button-renderer button[aria-label*="transkrip" i]') ||
-        Array.from(document.querySelectorAll('ytd-video-description-transcript-section-renderer button')).find(function(btn) {
+        Array.from(document.querySelectorAll('ytd-video-description-transcript-section-renderer button')).find(function (btn) {
           const label = (btn.getAttribute('aria-label') || '').toLowerCase();
           const text = (btn.textContent || '').trim().toLowerCase();
           return label.includes('transcript') || label.includes('transkrip') ||
-                 text.includes('show transcript') || text.includes('tampilkan transkrip');
+            text.includes('show transcript') || text.includes('tampilkan transkrip');
         }) ||
-        Array.from(document.querySelectorAll('button')).find(function(btn) {
+        Array.from(document.querySelectorAll('button')).find(function (btn) {
           const label = (btn.getAttribute('aria-label') || '').toLowerCase();
           const text = (btn.textContent || '').trim().toLowerCase();
           return label.includes('transcript') || label.includes('transkrip') ||
-                 text.includes('show transcript') || text.includes('tampilkan transkrip');
+            text.includes('show transcript') || text.includes('tampilkan transkrip');
         }) || null;
     }
 
@@ -3623,11 +3625,11 @@ async function fetchTranscriptWithAutoClick() {
       return transcriptText;
     } else {
       hideStyle.remove();
-      console.log('[YouTube101] Transcript button not found');
+      console.log('[CreatorAI] Transcript button not found');
       return '';
     }
   } catch (error) {
-    console.error('[YouTube101] Error fetching transcript with auto-click:', error);
+    console.error('[CreatorAI] Error fetching transcript with auto-click:', error);
     const hideStyle = document.querySelector('.bt-transcript-hide-temp');
     if (hideStyle) hideStyle.remove();
     return '';
@@ -3639,7 +3641,7 @@ async function extractTranscriptDirectlySummary() {
     await new Promise(resolve => setTimeout(resolve, 1000));
     const segments = document.querySelectorAll('ytd-transcript-segment-renderer');
     if (!segments || segments.length === 0) {
-      console.log('[YouTube101] No transcript segments found');
+      console.log('[CreatorAI] No transcript segments found');
       return '';
     }
 
@@ -3661,7 +3663,7 @@ async function extractTranscriptDirectlySummary() {
     });
     return transcriptText;
   } catch (error) {
-    console.error('[YouTube101] Error extracting transcript directly:', error);
+    console.error('[CreatorAI] Error extracting transcript directly:', error);
     return '';
   }
 }
@@ -3694,13 +3696,13 @@ async function summarizeVideo(overlay) {
     let transcriptText = '';
     if (cachedTranscript.videoId === videoId && cachedTranscript.text) {
       transcriptText = cachedTranscript.text;
-      console.log('[YouTube101] Using cached transcript for summary', { videoId, length: transcriptText.length });
+      console.log('[CreatorAI] Using cached transcript for summary', { videoId, length: transcriptText.length });
     } else {
       transcriptText = await fetchTranscriptWithAutoClick();
       if (transcriptText && transcriptText.length > 0) {
         cachedTranscript = { videoId, text: transcriptText };
       } else {
-        console.log('[YouTube101] Transcript unavailable for summary');
+        console.log('[CreatorAI] Transcript unavailable for summary');
       }
     }
 
@@ -3743,9 +3745,9 @@ Ketentuan:
     if (mainContent) {
       mainContent.innerHTML = html;
     }
-    
 
-    
+
+
     result.style.display = 'block';
     loading.style.display = 'none';
     errorBox.style.display = 'none';
@@ -3753,11 +3755,11 @@ Ketentuan:
     cachedSummary = { videoId, summary: html };
 
   } catch (error) {
-    console.error('[YouTube101] Summary error:', error);
+    console.error('[CreatorAI] Summary error:', error);
     loading.style.display = 'none';
     result.style.display = 'none';
     errorBox.style.display = 'flex';
-    
+
     const errorMessage = errorBox.querySelector('.bt-error-message');
     if (errorMessage) {
       if (error.message === 'API key belum diatur') {
@@ -3794,7 +3796,7 @@ Ketentuan:
       }
     }).observe(document, { subtree: true, childList: true });
   } catch (e) {
-    console.error('[YouTube101] Failed to init summary button observer:', e);
+    console.error('[CreatorAI] Failed to init summary button observer:', e);
   }
 })();
 
@@ -3802,17 +3804,17 @@ function copySummaryContent() {
   try {
     const overlay = document.querySelector('.bt-summary-overlay');
     if (!overlay) return;
-    
+
     const mainContent = overlay.querySelector('.bt-summary-main-content');
     if (!mainContent) return;
-    
+
     let textContent = '';
-    
+
     const walker = document.createTreeWalker(
       mainContent,
       NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
       {
-        acceptNode: function(node) {
+        acceptNode: function (node) {
           if (node.nodeType === Node.TEXT_NODE) {
             return NodeFilter.FILTER_ACCEPT;
           }
@@ -3826,11 +3828,11 @@ function copySummaryContent() {
         }
       }
     );
-    
+
     let node;
     let listCounter = 0;
     let inOrderedList = false;
-    
+
     while (node = walker.nextNode()) {
       if (node.nodeType === Node.TEXT_NODE) {
         const text = node.textContent.trim();
@@ -3862,20 +3864,20 @@ function copySummaryContent() {
         }
       }
     }
-    
+
     textContent = textContent.trim().replace(/\n{3,}/g, '\n\n');
-    
+
     navigator.clipboard.writeText(textContent).then(() => {
       const copyBtn = overlay.querySelector('.bt-copy-button');
       const originalHTML = copyBtn.innerHTML;
-      
+
       copyBtn.innerHTML = `
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <polyline points="20,6 9,17 4,12"></polyline>
         </svg>
       `;
       copyBtn.style.color = '#22c55e';
-      
+
       setTimeout(() => {
         copyBtn.innerHTML = originalHTML;
         copyBtn.style.color = '';
@@ -3907,7 +3909,7 @@ function addEpidemicsoundMenu() {
   const menuItem = document.createElement('li');
   menuItem.id = 'epidemicsound-menu-item';
   menuItem.className = 'epidemicsound-link-mounter style-scope ytcp-navigation-drawer';
-  
+
   menuItem.innerHTML = `
     <ytcp-ve class="style-scope ytcp-navigation-drawer" role="none">
       <a class="menu-item-link style-scope ytcp-navigation-drawer" href="https://www.epidemicsound.com/referral/yjb1qa" target="_blank" title="Epidemicsound">
@@ -3935,7 +3937,7 @@ function addEpidemicsoundMenu() {
         }
       }
     });
-    
+
     observer.observe(document.body, { childList: true, subtree: true });
 
     setTimeout(() => {
@@ -3945,6 +3947,92 @@ function addEpidemicsoundMenu() {
     }, 2000);
 
   } catch (error) {
-    console.error('[YouTube101] Error initializing Epidemicsound menu:', error);
+    console.error('[CreatorAI] Error initializing Epidemicsound menu:', error);
   }
 })();
+
+// Initialize modules - they are now loaded via manifest.json
+if (window.location.hostname === 'studio.youtube.com') {
+  setTimeout(() => {
+    try {
+      console.log('🚀 [CreatorAI] Initializing Studio modules...');
+
+      if (typeof window.PerformanceDashboard !== 'undefined') {
+        const dashboard = new window.PerformanceDashboard(window.GeminiAPIClient ? new window.GeminiAPIClient() : null);
+        dashboard.init();
+        console.log('📊 [CreatorAI] Performance Dashboard initialized');
+      }
+
+      if (typeof window.SEOAnalyzer !== 'undefined') {
+        const seoAnalyzer = new window.SEOAnalyzer();
+        seoAnalyzer.init();
+        console.log('🎯 [CreatorAI] SEO Analyzer initialized');
+      }
+
+      if (typeof window.ScriptGenerator !== 'undefined' && window.GeminiAPIClient) {
+        const scriptGenerator = new window.ScriptGenerator(new window.GeminiAPIClient());
+        scriptGenerator.init();
+        console.log('📝 [CreatorAI] Script Generator initialized');
+      }
+
+      if (typeof window.ThumbnailAnalyzer !== 'undefined' && window.GeminiAPIClient) {
+        const thumbnailAnalyzer = new window.ThumbnailAnalyzer(new window.GeminiAPIClient());
+        thumbnailAnalyzer.init();
+        console.log('🎨 [CreatorAI] Thumbnail Analyzer initialized');
+      }
+
+      if (typeof window.ThumbnailGenerator !== 'undefined' && window.GeminiAPIClient) {
+        const thumbnailGenerator = new window.ThumbnailGenerator(new window.GeminiAPIClient());
+        thumbnailGenerator.init();
+        console.log('🖼️ [CreatorAI] Thumbnail Generator initialized');
+      }
+
+      if (typeof window.ContentRepurposer !== 'undefined' && window.GeminiAPIClient) {
+        const contentRepurposer = new window.ContentRepurposer(new window.GeminiAPIClient());
+        contentRepurposer.init();
+        console.log('📱 [CreatorAI] Content Repurposer initialized');
+      }
+
+      console.log('🎉 [CreatorAI] All Studio modules initialized!');
+    } catch (error) {
+      console.error('❌ [CreatorAI] Module initialization error:', error);
+    }
+  }, 2000);
+}
+
+// Initialize public YouTube modules
+if (window.location.hostname.includes('youtube.com') && !window.location.hostname.includes('studio')) {
+  setTimeout(() => {
+    try {
+      console.log('🚀 [CreatorAI] Initializing public YouTube modules...');
+
+      if (typeof window.VideoStatsOverlay !== 'undefined') {
+        const statsOverlay = new window.VideoStatsOverlay();
+        statsOverlay.init();
+        console.log('📈 [CreatorAI] Video Stats Overlay initialized');
+      }
+
+      if (typeof window.VideoScoreCards !== 'undefined') {
+        const scoreCards = new window.VideoScoreCards();
+        scoreCards.init();
+        console.log('🏆 [CreatorAI] Video Score Cards initialized');
+      }
+
+      if (typeof window.ShortsOptimizer !== 'undefined' && window.GeminiAPIClient) {
+        const shortsOptimizer = new window.ShortsOptimizer(new window.GeminiAPIClient());
+        shortsOptimizer.init();
+        console.log('🎬 [CreatorAI] Shorts Optimizer initialized');
+      }
+
+      if (typeof window.SmartClipStudio !== 'undefined' && window.GeminiAPIClient) {
+        const clipStudio = new window.SmartClipStudio(new window.GeminiAPIClient());
+        clipStudio.init();
+        console.log('✂️ [CreatorAI] Smart Clip Studio initialized');
+      }
+
+      console.log('🎉 [CreatorAI] All public YouTube modules initialized!');
+    } catch (error) {
+      console.error('❌ [CreatorAI] Public module initialization error:', error);
+    }
+  }, 2000);
+}

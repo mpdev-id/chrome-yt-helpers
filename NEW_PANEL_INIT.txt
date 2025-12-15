@@ -1,0 +1,42 @@
+  }, 2000);
+}
+
+// Initialize public YouTube modules with unified panel
+if (window.location.hostname.includes('youtube.com') && !window.location.hostname.includes('studio')) {
+  setTimeout(() => {
+    try {
+      console.log('🚀 [CreatorAI] Initializing public YouTube panel...');
+      
+      // Create unified panel
+      if (typeof window.PublicYouTubePanel !== 'undefined') {
+        const panel = new window.PublicYouTubePanel();
+        panel.init();
+        
+        // Store panel globally for modules to access
+        window.creatorAIPanel = panel;
+        
+        // Add sections with placeholder content
+        panel.addSection('stats', 'Video Statistics', '📊', 
+          '<div class="cai-empty-state"><p>Loading statistics...</p></div>', 
+          { collapsed: false });
+        
+        panel.addSection('score', 'Quality Score', '🏆',
+          '<div class="cai-empty-state"><p>Analyzing quality...</p></div>',
+          { collapsed: true });
+        
+        panel.addSection('shorts', 'Shorts Optimizer', '🎬',
+          '<button class="cai-btn-primary">Analyze for Shorts</button>',
+          { collapsed: true });
+        
+        panel.addSection('clips', 'Smart Clips', '✂️',
+          '<button class="cai-btn-primary">Find Best Clips</button>',
+          { collapsed: true });
+        
+        console.log('🎉 [CreatorAI] Public YouTube panel ready with', panel.sections.size, 'sections!');
+      }
+      
+    } catch (error) {
+      console.error('❌ [CreatorAI] Panel error:', error);
+    }
+  }, 2000);
+}

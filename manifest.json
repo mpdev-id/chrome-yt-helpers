@@ -13,8 +13,15 @@
             "styles/error-alerts.css"
          ],
          "js": [
-            "scripts/content.js",
-            "scripts/modules/module-loader.js"
+            "scripts/modules/error-handler.js",
+            "scripts/modules/api-client.js",
+            "scripts/modules/performance-dashboard.js",
+            "scripts/modules/seo-analyzer.js",
+            "scripts/modules/thumbnail-analyzer.js",
+            "scripts/modules/content-repurposer.js",
+            "scripts/modules/thumbnail-generator.js",
+            "scripts/modules/script-generator.js",
+            "scripts/content.js"
          ],
          "matches": [
             "*://studio.youtube.com/*"
@@ -26,13 +33,22 @@
             "styles/content.css",
             "styles/modules.css",
             "styles/error-alerts.css",
-            "styles/score-cards.css"
+            "styles/score-cards.css",
+            "styles/public-youtube.css"
          ],
          "js": [
+            "scripts/modules/error-handler.js",
+            "scripts/modules/api-client.js",
+            "scripts/modules/public-youtube-panel.js",
+            "scripts/modules/shorts-optimizer.js",
+            "scripts/modules/video-stats-overlay.js",
+            "scripts/modules/video-score-cards.js",
+            "scripts/modules/smart-clip-studio.js",
             "scripts/content.js"
          ],
          "matches": [
-            "*://*.youtube.com/*"
+            "*://www.youtube.com/*",
+            "*://m.youtube.com/*"
          ]
       }
    ],

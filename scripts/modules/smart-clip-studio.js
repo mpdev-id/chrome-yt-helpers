@@ -626,7 +626,10 @@ yt-dlp -f "best[height<=1080]" --external-downloader ffmpeg --external-downloade
   }
 }
 
-// Export
+// Make sure class is available globally
+window.SmartClipStudio = SmartClipStudio;
+
+// Export for CommonJS if needed
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = SmartClipStudio;
 }

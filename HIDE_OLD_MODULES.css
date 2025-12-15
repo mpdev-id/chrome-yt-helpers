@@ -1,0 +1,13 @@
+/* Hide old module injections in sidebar */
+.cai-video-stats,
+.cai-score-card,
+ytd-watch-flexy #secondary .cai-clip-finder,
+ytd-watch-flexy #secondary .cai-shorts-panel {
+    display: none !important;
+}
+
+/* Show only our unified panel */
+.cai-youtube-trigger,
+.cai-youtube-panel {
+    display: flex !important;
+}

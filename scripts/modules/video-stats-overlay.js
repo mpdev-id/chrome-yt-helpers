@@ -622,7 +622,10 @@ Focus on: performance, engagement, SEO, growth opportunities`;
     }
 }
 
-// Export
+// Make sure class is available globally
+window.VideoStatsOverlay = VideoStatsOverlay;
+
+// Export for CommonJS if needed
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = VideoStatsOverlay;
 }

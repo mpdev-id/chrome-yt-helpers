@@ -2,58 +2,58 @@
 // Optimize content for YouTube Shorts
 
 class ShortsOptimizer {
-    constructor(apiClient) {
-        this.apiClient = apiClient;
-        this.container = null;
+  constructor(apiClient) {
+    this.apiClient = apiClient;
+    this.container = null;
+  }
+
+  init() {
+    if (!this.isVideoPage()) return;
+
+    this.waitForElement('ytcp-video-metadata-editor', () => {
+      this.injectUI();
+    });
+  }
+
+  isVideoPage() {
+    return window.location.href.includes('studio.youtube.com/video/');
+  }
+
+  waitForElement(selector, callback, maxAttempts = 50) {
+    let attempts = 0;
+    const interval = setInterval(() => {
+      const element = document.querySelector(selector);
+      if (element || attempts >= maxAttempts) {
+        clearInterval(interval);
+        if (element) callback(element);
+      }
+      attempts++;
+    }, 200);
+  }
+
+  injectUI() {
+    if (document.querySelector('.cai-shorts-optimizer')) return;
+
+    const metadataEditor = document.querySelector('ytcp-video-metadata-editor');
+    if (!metadataEditor) return;
+
+    this.container = document.createElement('div');
+    this.container.className = 'cai-shorts-optimizer';
+    this.container.innerHTML = this.getHTML();
+
+    // Insert after description
+    const descSection = document.querySelector('ytcp-video-description');
+    if (descSection) {
+      descSection.parentNode.insertBefore(this.container, descSection.nextSibling);
+    } else {
+      metadataEditor.appendChild(this.container);
     }
 
-    init() {
-        if (!this.isVideoPage()) return;
+    this.attachEvents();
+  }
 
-        this.waitForElement('ytcp-video-metadata-editor', () => {
-            this.injectUI();
-        });
-    }
-
-    isVideoPage() {
-        return window.location.href.includes('studio.youtube.com/video/');
-    }
-
-    waitForElement(selector, callback, maxAttempts = 50) {
-        let attempts = 0;
-        const interval = setInterval(() => {
-            const element = document.querySelector(selector);
-            if (element || attempts >= maxAttempts) {
-                clearInterval(interval);
-                if (element) callback(element);
-            }
-            attempts++;
-        }, 200);
-    }
-
-    injectUI() {
-        if (document.querySelector('.cai-shorts-optimizer')) return;
-
-        const metadataEditor = document.querySelector('ytcp-video-metadata-editor');
-        if (!metadataEditor) return;
-
-        this.container = document.createElement('div');
-        this.container.className = 'cai-shorts-optimizer';
-        this.container.innerHTML = this.getHTML();
-
-        // Insert after description
-        const descSection = document.querySelector('ytcp-video-description');
-        if (descSection) {
-            descSection.parentNode.insertBefore(this.container, descSection.nextSibling);
-        } else {
-            metadataEditor.appendChild(this.container);
-        }
-
-        this.attachEvents();
-    }
-
-    getHTML() {
-        return `
+  getHTML() {
+    return `
       <div class="cai-panel">
         <div class="cai-panel-header">
           <div class="cai-panel-title">
@@ -250,83 +250,83 @@ class ShortsOptimizer {
         </div>
       </div>
     `;
+  }
+
+  attachEvents() {
+    // Toggle panel
+    const toggleBtn = this.container.querySelector('[data-action="toggle"]');
+    const content = this.container.querySelector('.cai-panel-content');
+    toggleBtn?.addEventListener('click', () => {
+      const isVisible = content.style.display !== 'none';
+      content.style.display = isVisible ? 'none' : 'block';
+      toggleBtn.classList.toggle('expanded', !isVisible);
+    });
+
+    // Tab switching
+    this.container.querySelectorAll('.cai-tab').forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        const tabName = e.currentTarget.dataset.tab;
+        this.switchTab(tabName);
+      });
+    });
+
+    // Find clips button
+    const findClipsBtn = this.container.querySelector('#cai-find-clips');
+    findClipsBtn?.addEventListener('click', () => this.findBestClips());
+
+    // Generate ideas button
+    const generateIdeasBtn = this.container.querySelector('#cai-generate-ideas');
+    generateIdeasBtn?.addEventListener('click', () => this.generateIdeas());
+
+    // Optimize button
+    const optimizeBtn = this.container.querySelector('#cai-optimize-shorts');
+    optimizeBtn?.addEventListener('click', () => this.optimizeShorts());
+
+    // Copy buttons (delegated)
+    this.container.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('.cai-copy-btn');
+      if (copyBtn) {
+        const type = copyBtn.dataset.copy;
+        this.copyOptimizedContent(type);
+      }
+    });
+  }
+
+  switchTab(tabName) {
+    // Update tab buttons
+    this.container.querySelectorAll('.cai-tab').forEach(tab => {
+      tab.classList.toggle('active', tab.dataset.tab === tabName);
+    });
+
+    // Update tab content
+    this.container.querySelectorAll('.cai-tab-content').forEach(content => {
+      content.classList.toggle('active', content.dataset.content === tabName);
+    });
+  }
+
+  async findBestClips() {
+    const videoUrl = document.getElementById('cai-shorts-video-url')?.value.trim();
+    const duration = document.getElementById('cai-shorts-duration')?.value;
+    const count = document.getElementById('cai-shorts-count')?.value;
+
+    if (!videoUrl) {
+      this.showToast('Please enter a video URL or ID', 'error');
+      return;
     }
 
-    attachEvents() {
-        // Toggle panel
-        const toggleBtn = this.container.querySelector('[data-action="toggle"]');
-        const content = this.container.querySelector('.cai-panel-content');
-        toggleBtn?.addEventListener('click', () => {
-            const isVisible = content.style.display !== 'none';
-            content.style.display = isVisible ? 'none' : 'block';
-            toggleBtn.classList.toggle('expanded', !isVisible);
-        });
+    const btn = document.getElementById('cai-find-clips');
+    const originalHTML = btn.innerHTML;
 
-        // Tab switching
-        this.container.querySelectorAll('.cai-tab').forEach(tab => {
-            tab.addEventListener('click', (e) => {
-                const tabName = e.currentTarget.dataset.tab;
-                this.switchTab(tabName);
-            });
-        });
+    try {
+      btn.disabled = true;
+      btn.innerHTML = '<svg class="cai-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 1 9 9"/></svg><span>Analyzing...</span>';
 
-        // Find clips button
-        const findClipsBtn = this.container.querySelector('#cai-find-clips');
-        findClipsBtn?.addEventListener('click', () => this.findBestClips());
+      const { geminiApiKey } = await chrome.storage.sync.get('geminiApiKey');
+      if (!geminiApiKey) {
+        throw new Error('Please set your Gemini API key first');
+      }
 
-        // Generate ideas button
-        const generateIdeasBtn = this.container.querySelector('#cai-generate-ideas');
-        generateIdeasBtn?.addEventListener('click', () => this.generateIdeas());
-
-        // Optimize button
-        const optimizeBtn = this.container.querySelector('#cai-optimize-shorts');
-        optimizeBtn?.addEventListener('click', () => this.optimizeShorts());
-
-        // Copy buttons (delegated)
-        this.container.addEventListener('click', (e) => {
-            const copyBtn = e.target.closest('.cai-copy-btn');
-            if (copyBtn) {
-                const type = copyBtn.dataset.copy;
-                this.copyOptimizedContent(type);
-            }
-        });
-    }
-
-    switchTab(tabName) {
-        // Update tab buttons
-        this.container.querySelectorAll('.cai-tab').forEach(tab => {
-            tab.classList.toggle('active', tab.dataset.tab === tabName);
-        });
-
-        // Update tab content
-        this.container.querySelectorAll('.cai-tab-content').forEach(content => {
-            content.classList.toggle('active', content.dataset.content === tabName);
-        });
-    }
-
-    async findBestClips() {
-        const videoUrl = document.getElementById('cai-shorts-video-url')?.value.trim();
-        const duration = document.getElementById('cai-shorts-duration')?.value;
-        const count = document.getElementById('cai-shorts-count')?.value;
-
-        if (!videoUrl) {
-            this.showToast('Please enter a video URL or ID', 'error');
-            return;
-        }
-
-        const btn = document.getElementById('cai-find-clips');
-        const originalHTML = btn.innerHTML;
-
-        try {
-            btn.disabled = true;
-            btn.innerHTML = '<svg class="cai-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 1 9 9"/></svg><span>Analyzing...</span>';
-
-            const { geminiApiKey } = await chrome.storage.sync.get('geminiApiKey');
-            if (!geminiApiKey) {
-                throw new Error('Please set your Gemini API key first');
-            }
-
-            const prompt = `Analyze this YouTube video and suggest ${count} best moments for creating ${duration}-second Shorts clips:
+      const prompt = `Analyze this YouTube video and suggest ${count} best moments for creating ${duration}-second Shorts clips:
 
 Video: ${videoUrl}
 
@@ -358,29 +358,29 @@ Focus on:
 - Emotional peaks
 - Surprising or educational moments`;
 
-            const response = await this.apiClient.generateContent(prompt, geminiApiKey);
-            const text = response.candidates[0].content.parts[0].text;
-            const cleanText = text.replace(/```json\n?|\n?```/g, '').trim();
-            const result = JSON.parse(cleanText);
+      const response = await this.apiClient.generateContent(prompt, geminiApiKey);
+      const text = response.candidates[0].content.parts[0].text;
+      const cleanText = text.replace(/```json\n?|\n?```/g, '').trim();
+      const result = JSON.parse(cleanText);
 
-            this.displayClips(result.clips);
+      this.displayClips(result.clips);
 
-        } catch (error) {
-            console.error('Clip finding error:', error);
-            this.showToast(error.message || 'Failed to find clips', 'error');
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = originalHTML;
-        }
+    } catch (error) {
+      console.error('Clip finding error:', error);
+      this.showToast(error.message || 'Failed to find clips', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalHTML;
     }
+  }
 
-    displayClips(clips) {
-        const resultsContainer = document.getElementById('cai-clips-results');
-        const clipsList = document.getElementById('cai-clips-list');
+  displayClips(clips) {
+    const resultsContainer = document.getElementById('cai-clips-results');
+    const clipsList = document.getElementById('cai-clips-list');
 
-        if (!resultsContainer || !clipsList) return;
+    if (!resultsContainer || !clipsList) return;
 
-        const html = clips.map((clip, index) => `
+    const html = clips.map((clip, index) => `
       <div class="cai-clip-card">
         <div class="cai-clip-header">
           <span class="cai-clip-number">#${index + 1}</span>
@@ -393,32 +393,32 @@ Focus on:
       </div>
     `).join('');
 
-        clipsList.innerHTML = html;
-        resultsContainer.style.display = 'block';
+    clipsList.innerHTML = html;
+    resultsContainer.style.display = 'block';
+  }
+
+  async generateIdeas() {
+    const niche = document.getElementById('cai-shorts-niche')?.value.trim();
+    const style = document.getElementById('cai-shorts-style')?.value;
+
+    if (!niche) {
+      this.showToast('Please enter your niche/topic', 'error');
+      return;
     }
 
-    async generateIdeas() {
-        const niche = document.getElementById('cai-shorts-niche')?.value.trim();
-        const style = document.getElementById('cai-shorts-style')?.value;
+    const btn = document.getElementById('cai-generate-ideas');
+    const originalHTML = btn.innerHTML;
 
-        if (!niche) {
-            this.showToast('Please enter your niche/topic', 'error');
-            return;
-        }
+    try {
+      btn.disabled = true;
+      btn.innerHTML = '<svg class="cai-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 1 9 9"/></svg><span>Generating...</span>';
 
-        const btn = document.getElementById('cai-generate-ideas');
-        const originalHTML = btn.innerHTML;
+      const { geminiApiKey } = await chrome.storage.sync.get('geminiApiKey');
+      if (!geminiApiKey) {
+        throw new Error('Please set your Gemini API key first');
+      }
 
-        try {
-            btn.disabled = true;
-            btn.innerHTML = '<svg class="cai-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 1 9 9"/></svg><span>Generating...</span>';
-
-            const { geminiApiKey } = await chrome.storage.sync.get('geminiApiKey');
-            if (!geminiApiKey) {
-                throw new Error('Please set your Gemini API key first');
-            }
-
-            const prompt = `Generate 10 viral YouTube Shorts ideas for the ${niche} niche with ${style} style.
+      const prompt = `Generate 10 viral YouTube Shorts ideas for the ${niche} niche with ${style} style.
 
 For each idea provide:
 1. Catchy title (with emoji)
@@ -446,29 +446,29 @@ Make ideas:
 - Easy to execute
 - High shareability`;
 
-            const response = await this.apiClient.generateContent(prompt, geminiApiKey);
-            const text = response.candidates[0].content.parts[0].text;
-            const cleanText = text.replace(/```json\n?|\n?```/g, '').trim();
-            const result = JSON.parse(cleanText);
+      const response = await this.apiClient.generateContent(prompt, geminiApiKey);
+      const text = response.candidates[0].content.parts[0].text;
+      const cleanText = text.replace(/```json\n?|\n?```/g, '').trim();
+      const result = JSON.parse(cleanText);
 
-            this.displayIdeas(result.ideas);
+      this.displayIdeas(result.ideas);
 
-        } catch (error) {
-            console.error('Ideas generation error:', error);
-            this.showToast(error.message || 'Failed to generate ideas', 'error');
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = originalHTML;
-        }
+    } catch (error) {
+      console.error('Ideas generation error:', error);
+      this.showToast(error.message || 'Failed to generate ideas', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalHTML;
     }
+  }
 
-    displayIdeas(ideas) {
-        const resultsContainer = document.getElementById('cai-ideas-results');
-        const ideasList = document.getElementById('cai-ideas-list');
+  displayIdeas(ideas) {
+    const resultsContainer = document.getElementById('cai-ideas-results');
+    const ideasList = document.getElementById('cai-ideas-list');
 
-        if (!resultsContainer || !ideasList) return;
+    if (!resultsContainer || !ideasList) return;
 
-        const html = ideas.map((idea, index) => `
+    const html = ideas.map((idea, index) => `
       <div class="cai-idea-card">
         <div class="cai-idea-header">
           <span class="cai-idea-number">#${index + 1}</span>
@@ -483,32 +483,32 @@ Make ideas:
       </div>
     `).join('');
 
-        ideasList.innerHTML = html;
-        resultsContainer.style.display = 'block';
+    ideasList.innerHTML = html;
+    resultsContainer.style.display = 'block';
+  }
+
+  async optimizeShorts() {
+    const currentTitle = document.getElementById('cai-shorts-current-title')?.value.trim();
+    const topic = document.getElementById('cai-shorts-topic')?.value.trim();
+
+    if (!currentTitle || !topic) {
+      this.showToast('Please fill in all fields', 'error');
+      return;
     }
 
-    async optimizeShorts() {
-        const currentTitle = document.getElementById('cai-shorts-current-title')?.value.trim();
-        const topic = document.getElementById('cai-shorts-topic')?.value.trim();
+    const btn = document.getElementById('cai-optimize-shorts');
+    const originalHTML = btn.innerHTML;
 
-        if (!currentTitle || !topic) {
-            this.showToast('Please fill in all fields', 'error');
-            return;
-        }
+    try {
+      btn.disabled = true;
+      btn.innerHTML = '<svg class="cai-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 1 9 9"/></svg><span>Optimizing...</span>';
 
-        const btn = document.getElementById('cai-optimize-shorts');
-        const originalHTML = btn.innerHTML;
+      const { geminiApiKey } = await chrome.storage.sync.get('geminiApiKey');
+      if (!geminiApiKey) {
+        throw new Error('Please set your Gemini API key first');
+      }
 
-        try {
-            btn.disabled = true;
-            btn.innerHTML = '<svg class="cai-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 0 1 9 9"/></svg><span>Optimizing...</span>';
-
-            const { geminiApiKey } = await chrome.storage.sync.get('geminiApiKey');
-            if (!geminiApiKey) {
-                throw new Error('Please set your Gemini API key first');
-            }
-
-            const prompt = `Optimize this YouTube Short for maximum viral potential:
+      const prompt = `Optimize this YouTube Short for maximum viral potential:
 
 Current Title: "${currentTitle}"
 Topic/Content: ${topic}
@@ -533,74 +533,77 @@ Optimization criteria:
 - Curiosity gap
 - Trending format`;
 
-            const response = await this.apiClient.generateContent(prompt, geminiApiKey);
-            const text = response.candidates[0].content.parts[0].text;
-            const cleanText = text.replace(/```json\n?|\n?```/g, '').trim();
-            const result = JSON.parse(cleanText);
+      const response = await this.apiClient.generateContent(prompt, geminiApiKey);
+      const text = response.candidates[0].content.parts[0].text;
+      const cleanText = text.replace(/```json\n?|\n?```/g, '').trim();
+      const result = JSON.parse(cleanText);
 
-            this.displayOptimizedContent(result);
+      this.displayOptimizedContent(result);
 
-        } catch (error) {
-            console.error('Optimization error:', error);
-            this.showToast(error.message || 'Failed to optimize', 'error');
-        } finally {
-            btn.disabled = false;
-            btn.innerHTML = originalHTML;
-        }
+    } catch (error) {
+      console.error('Optimization error:', error);
+      this.showToast(error.message || 'Failed to optimize', 'error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalHTML;
+    }
+  }
+
+  displayOptimizedContent(data) {
+    const resultsContainer = document.getElementById('cai-optimize-results');
+    const titleEl = document.getElementById('cai-optimized-title');
+    const descEl = document.getElementById('cai-optimized-description');
+    const hashtagsEl = document.getElementById('cai-optimized-hashtags');
+
+    if (!resultsContainer) return;
+
+    if (titleEl) titleEl.textContent = data.title;
+    if (descEl) descEl.textContent = data.description;
+    if (hashtagsEl) {
+      hashtagsEl.innerHTML = data.hashtags.map(tag =>
+        `<span class="cai-hashtag">${tag}</span>`
+      ).join('');
     }
 
-    displayOptimizedContent(data) {
-        const resultsContainer = document.getElementById('cai-optimize-results');
-        const titleEl = document.getElementById('cai-optimized-title');
-        const descEl = document.getElementById('cai-optimized-description');
-        const hashtagsEl = document.getElementById('cai-optimized-hashtags');
+    resultsContainer.style.display = 'block';
 
-        if (!resultsContainer) return;
+    // Store for copying
+    this.optimizedData = data;
+  }
 
-        if (titleEl) titleEl.textContent = data.title;
-        if (descEl) descEl.textContent = data.description;
-        if (hashtagsEl) {
-            hashtagsEl.innerHTML = data.hashtags.map(tag =>
-                `<span class="cai-hashtag">${tag}</span>`
-            ).join('');
-        }
+  copyOptimizedContent(type) {
+    if (!this.optimizedData) return;
 
-        resultsContainer.style.display = 'block';
-
-        // Store for copying
-        this.optimizedData = data;
+    let text = '';
+    switch (type) {
+      case 'title':
+        text = this.optimizedData.title;
+        break;
+      case 'description':
+        text = this.optimizedData.description;
+        break;
     }
 
-    copyOptimizedContent(type) {
-        if (!this.optimizedData) return;
-
-        let text = '';
-        switch (type) {
-            case 'title':
-                text = this.optimizedData.title;
-                break;
-            case 'description':
-                text = this.optimizedData.description;
-                break;
-        }
-
-        if (text) {
-            navigator.clipboard.writeText(text).then(() => {
-                this.showToast('Copied to clipboard!', 'success');
-            });
-        }
+    if (text) {
+      navigator.clipboard.writeText(text).then(() => {
+        this.showToast('Copied to clipboard!', 'success');
+      });
     }
+  }
 
-    showToast(message, type = 'info') {
-        const toast = document.createElement('div');
-        toast.className = `cai-toast cai-toast-${type}`;
-        toast.textContent = message;
-        document.body.appendChild(toast);
-        setTimeout(() => toast.remove(), 3000);
-    }
+  showToast(message, type = 'info') {
+    const toast = document.createElement('div');
+    toast.className = `cai-toast cai-toast-${type}`;
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+  }
 }
 
-// Export
+// Make sure class is available globally
+window.ShortsOptimizer = ShortsOptimizer;
+
+// Export for CommonJS if needed
 if (typeof module !== 'undefined' && module.exports) {
-    module.exports = ShortsOptimizer;
+  module.exports = ShortsOptimizer;
 }

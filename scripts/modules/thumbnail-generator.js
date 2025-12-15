@@ -546,7 +546,10 @@ Return as JSON:
     }
 }
 
-// Export
+// Make sure class is available globally
+window.ThumbnailGenerator = ThumbnailGenerator;
+
+// Export for CommonJS if needed
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = ThumbnailGenerator;
 }

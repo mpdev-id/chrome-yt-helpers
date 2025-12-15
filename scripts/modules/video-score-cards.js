@@ -348,7 +348,10 @@ class VideoScoreCards {
     }
 }
 
-// Export
+// Make sure class is available globally
+window.VideoScoreCards = VideoScoreCards;
+
+// Export for CommonJS if needed
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = VideoScoreCards;
 }
