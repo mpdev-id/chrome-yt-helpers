@@ -1,0 +1,210 @@
+/* CreatorAI Studio - Video Score Cards Styles */
+
+/* Score Card Badge */
+.cai-score-card {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 100;
+}
+
+.cai-score-badge {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    padding: 6px 10px;
+    min-width: 50px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 2px solid;
+}
+
+.cai-score-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.cai-score-value {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.cai-score-label {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.9;
+}
+
+/* Score Colors */
+.cai-score-excellent {
+    border-color: #10b981;
+}
+
+.cai-score-excellent .cai-score-value {
+    color: #10b981;
+}
+
+.cai-score-excellent .cai-score-label {
+    color: #10b981;
+}
+
+.cai-score-good {
+    border-color: #3b82f6;
+}
+
+.cai-score-good .cai-score-value {
+    color: #3b82f6;
+}
+
+.cai-score-good .cai-score-label {
+    color: #3b82f6;
+}
+
+.cai-score-fair {
+    border-color: #f59e0b;
+}
+
+.cai-score-fair .cai-score-value {
+    color: #f59e0b;
+}
+
+.cai-score-fair .cai-score-label {
+    color: #f59e0b;
+}
+
+.cai-score-poor {
+    border-color: #ef4444;
+}
+
+.cai-score-poor .cai-score-value {
+    color: #ef4444;
+}
+
+.cai-score-poor .cai-score-label {
+    color: #ef4444;
+}
+
+/* Tooltip */
+.cai-score-tooltip {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background: #1f2937;
+    border-radius: 12px;
+    padding: 12px;
+    min-width: 200px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.cai-score-card:hover .cai-score-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.cai-tooltip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cai-tooltip-score {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.cai-tooltip-rating {
+    font-size: 12px;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+.cai-tooltip-factors {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.cai-tooltip-factor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+}
+
+.cai-factor-label {
+    color: #d1d5db;
+}
+
+.cai-factor-value {
+    color: #10b981;
+    font-weight: 600;
+}
+
+.cai-tooltip-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 10px;
+    color: #6b7280;
+}
+
+.cai-tooltip-footer svg {
+    opacity: 0.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cai-score-badge {
+        padding: 4px 8px;
+        min-width: 45px;
+    }
+
+    .cai-score-value {
+        font-size: 16px;
+    }
+
+    .cai-score-label {
+        font-size: 8px;
+    }
+
+    .cai-score-tooltip {
+        min-width: 180px;
+        padding: 10px;
+    }
+}
+
+/* Animation */
+@keyframes scoreAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.cai-score-card {
+    animation: scoreAppear 0.3s ease-out;
+}

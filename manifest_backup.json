@@ -1,0 +1,66 @@
+{
+   "action": {
+      "default_popup": "popup.html"
+   },
+   "background": {
+      "service_worker": "scripts/background.js"
+   },
+   "content_scripts": [
+      {
+         "css": [
+            "styles/content.css",
+            "styles/modules.css"
+         ],
+         "js": [
+            "scripts/content.js",
+            "scripts/modules/module-loader.js"
+         ],
+         "matches": [
+            "*://studio.youtube.com/*"
+         ],
+         "run_at": "document_end"
+      },
+      {
+         "css": [
+            "styles/content.css",
+            "styles/modules.css"
+         ],
+         "js": [
+            "scripts/content.js"
+         ],
+         "matches": [
+            "*://*.youtube.com/*"
+         ]
+      }
+   ],
+   "description": "AI-powered assistant for YouTube creators. Generate titles, descriptions, tags, reply to comments, and optimize your content with advanced AI technology.",
+   "host_permissions": [
+      "https://*.youtube.com/*",
+      "https://generativelanguage.googleapis.com/*"
+   ],
+   "icons": {
+      "128": "assets/icon128.png",
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png"
+   },
+   "manifest_version": 3,
+   "name": "CreatorAI Studio",
+   "permissions": [
+      "storage",
+      "clipboardRead"
+   ],
+   "version": "3.0.1",
+   "web_accessible_resources": [
+      {
+         "matches": [
+            "https://www.youtube.com/*",
+            "*://studio.youtube.com/*",
+            "*://*.youtube.com/*"
+         ],
+         "resources": [
+            "assets/*",
+            "scripts/modules/*"
+         ]
+      }
+   ]
+}
