@@ -4082,12 +4082,12 @@ if (window.location.hostname.includes('youtube.com') && !window.location.hostnam
 
         // Add Shorts Optimizer section
         const shortsHTML = `
-          <button class="cai-btn-primary" onclick="alert('Shorts Optimizer: Analyze this video for short-form content opportunities!')">
+          < button class="cai-btn-primary" id = "cai-shorts-btn" >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
             </svg>
             Analyze for Shorts
-          </button>
+          </button >
           <p style="margin-top: 12px; font-size: 13px; color: #9ca3af; text-align: center;">
             Find the best moments to create viral shorts
           </p>
@@ -4096,17 +4096,35 @@ if (window.location.hostname.includes('youtube.com') && !window.location.hostnam
 
         // Add Smart Clips section
         const clipsHTML = `
-          <button class="cai-btn-primary" onclick="alert('Smart Clips: Find viral-worthy moments in this video!')">
+          < button class="cai-btn-primary" id = "cai-clips-btn" >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 7h16M4 12h16M4 17h16"/>
+              <path d="M4 7h16M4 12h16M4 17h16" />
             </svg>
             Find Best Clips
-          </button>
+          </button >
           <p style="margin-top: 12px; font-size: 13px; color: #9ca3af; text-align: center;">
             Extract engaging clips automatically
           </p>
         `;
         panel.addSection('clips', 'Smart Clips', '✂️', clipsHTML, { collapsed: true });
+
+        // Add event listeners for buttons
+        setTimeout(() => {
+          const shortsBtn = document.getElementById('cai-shorts-btn');
+          const clipsBtn = document.getElementById('cai-clips-btn');
+
+          if (shortsBtn) {
+            shortsBtn.addEventListener('click', () => {
+              alert('🎬 Shorts Optimizer: Analyze this video for short-form content opportunities!');
+            });
+          }
+
+          if (clipsBtn) {
+            clipsBtn.addEventListener('click', () => {
+              alert('✂️ Smart Clips: Find viral-worthy moments in this video!');
+            });
+          }
+        }, 500);
 
         console.log('🎉 [CreatorAI] Public YouTube panel ready with', panel.sections.size, 'sections!');
       }

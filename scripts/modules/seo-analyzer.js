@@ -38,12 +38,24 @@ class SEOAnalyzer {
         }, 200);
     }
 
+
     findInputs() {
         // Find title input
         this.titleInput = document.querySelector('#textbox[aria-label*="title" i], #textbox[aria-label*="judul" i]');
 
-        // Find description
-        this.descriptionInput = document.querySelector('#textbox[aria-label*="description" i], #textbox[aria-label*="deskripsi" i]');
+        // Find description - try multiple selectors
+        this.descriptionInput = document.querySelector('#textbox[aria-label*="description" i], #textbox[aria-label*="deskripsi" i]') ||
+            document.querySelector('ytcp-social-suggestions-textbox[label-text*="escription" i] #textbox') ||
+            document.querySelector('[id="description-textarea"] #textbox');
+
+        // Debug logging
+        console.log('[SEO Analyzer] Title input found:', !!this.titleInput);
+        console.log('[SEO Analyzer] Description input found:', !!this.descriptionInput);
+        if (this.descriptionInput) {
+            console.log('[SEO Analyzer] Description element:', this.descriptionInput);
+            console.log('[SEO Analyzer] Description innerText:', this.descriptionInput.innerText?.length || 0);
+            console.log('[SEO Analyzer] Description textContent:', this.descriptionInput.textContent?.length || 0);
+        }
 
         // Find tags container
         this.tagsContainer = document.querySelector('ytcp-form-input-container[label*="tag" i]');
@@ -159,9 +171,23 @@ class SEOAnalyzer {
     }
 
     analyze() {
+        console.log('[SEO Analyzer] ========== analyze() CALLED ==========');
+
+        // Get values with multiple fallback methods
         const title = this.titleInput?.textContent?.trim() || '';
-        const description = this.descriptionInput?.textContent?.trim() || '';
+        console.log('[SEO Analyzer] Title length:', title.length);
+
+        // For description, try multiple methods
+        let description = '';
+        if (this.descriptionInput) {
+            description = this.descriptionInput.innerText?.trim() ||
+                this.descriptionInput.textContent?.trim() ||
+                this.descriptionInput.value?.trim() || '';
+        }
+        console.log('[SEO Analyzer] Description length:', description.length);
+
         const tags = this.getTags();
+        console.log('[SEO Analyzer] Tags returned:', tags.length);
 
         // Calculate score
         const titleScore = this.analyzeTitleScore(title);
@@ -184,8 +210,36 @@ class SEOAnalyzer {
     }
 
     getTags() {
-        const tagElements = document.querySelectorAll('ytcp-chip-bar ytcp-chip');
-        return Array.from(tagElements).map(el => el.textContent.trim());
+        // Find the chip-bar container first
+        const chipBar = document.querySelector('ytcp-chip-bar#chip-bar');
+
+        if (!chipBar) {
+            console.log('[SEO Analyzer] ytcp-chip-bar not found - tags section may not be loaded');
+            return [];
+        }
+
+        // Query ytcp-chip elements inside the chip-bar
+        const chipElements = chipBar.querySelectorAll('ytcp-chip');
+        console.log('[SEO Analyzer] Found ytcp-chip elements:', chipElements.length);
+
+        if (chipElements.length === 0) {
+            console.log('[SEO Analyzer] No chips found - user may need to expand tags section');
+            return [];
+        }
+
+        // Extract text from each chip
+        const tags = Array.from(chipElements).map(chip => {
+            // Try to get #chip-text div, fallback to textContent
+            const textDiv = chip.querySelector('#chip-text');
+            const text = textDiv ? textDiv.textContent.trim() : chip.textContent.trim();
+            console.log('[SEO Analyzer] Tag:', text);
+            return text;
+        }).filter(tag => tag && tag.length > 0);
+
+        console.log('[SEO Analyzer] Total tags extracted:', tags.length);
+        console.log('[SEO Analyzer] Tags:', tags);
+
+        return tags;
     }
 
     analyzeTitleScore(title) {
@@ -420,7 +474,14 @@ class SEOAnalyzer {
 
         // Update quick stats
         const title = this.titleInput?.textContent?.trim() || '';
-        const description = this.descriptionInput?.textContent?.trim() || '';
+
+        let description = '';
+        if (this.descriptionInput) {
+            description = this.descriptionInput.innerText?.trim() ||
+                this.descriptionInput.textContent?.trim() ||
+                this.descriptionInput.value?.trim() || '';
+        }
+
         const tags = this.getTags();
 
         document.getElementById('cai-stat-title').textContent = `Title: ${title.length} chars`;
