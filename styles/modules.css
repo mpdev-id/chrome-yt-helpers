@@ -421,6 +421,46 @@
     background: rgba(99, 102, 241, 0.1);
     padding: var(--space-1, 4px) var(--space-2, 8px);
     border-radius: var(--radius-sm, 4px);
+    margin-right: var(--space-2, 8px);
+}
+
+/* Apply Fix Button */
+.cai-fix-btn {
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.cai-fix-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+}
+
+.cai-fix-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.cai-fix-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.cai-fix-btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+.cai-fix-btn-error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
 }
 
 .cai-no-suggestions {
